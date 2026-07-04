@@ -141,9 +141,11 @@ if st.session_state.get("prediction_result"):
     st.divider()
     st.subheader("Prediction Results")
     
-    cat = result.get("predicted_category", "Unknown")
-    conf = result.get("confidence", 0.0)
-    probs = result.get("class_probabilities", {})
+    prediction_data = result.get("prediction", result) if isinstance(result.get("prediction"), dict) else result
+    
+    cat = prediction_data.get("predicted_category", "Unknown")
+    conf = prediction_data.get("confidence", 0.0)
+    probs = prediction_data.get("class_probabilities", {})
     
     col_res1, col_res2 = st.columns(2)
     
